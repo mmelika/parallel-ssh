@@ -18,6 +18,7 @@
 """Abstract parallel SSH client package"""
 
 import logging
+from collections.abc import Sequence
 
 import gevent.pool
 from gevent import joinall, spawn, Timeout as GTimeout
@@ -102,7 +103,8 @@ class BaseParallelSSHClient(object):
             raise TypeError(
                 "Hosts must be list or other iterable, not string. "
                 "For example: ['localhost'] not 'localhost'.")
-        elif hasattr(_hosts, '__next__') or hasattr(_hosts, 'next'):
+        elif not isinstance(_hosts, Sequence):
+            # Result collection looks hosts up by their original position.
             _hosts = list(_hosts)
         return _hosts
 

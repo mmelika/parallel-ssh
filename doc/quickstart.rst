@@ -80,6 +80,11 @@ Make a list or other iterable of the hosts to run on:
 
 Where ``host1`` to ``host4`` are valid host names. IP addresses may also be used.
 
+The client keeps lists and tuples as supplied. It reads other iterables
+that are not sequences, such as generators and dictionary views, into a
+list when you create the client or assign to ``client.hosts``. This keeps
+each result matched to its host in iteration order.
+
 Create a client for these hosts:
 
 .. code-block:: python
