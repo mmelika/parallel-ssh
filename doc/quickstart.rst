@@ -137,7 +137,7 @@ Of course, iterating over all hosts can also be done the same way.
 
   for host_output in output:
       for line in host_output.stdout:
-          print("Host [%s] - %s" % (host, line))
+          print("Host [%s] - %s" % (host_output.host, line))
 
 .. _host-list-output:
 
@@ -161,8 +161,8 @@ Complete Example
 :Output:
    .. code-block:: python
 
-       localhost: exit code 0, stdout ['<username>']
-       localhost: exit code 0, stdout ['<username>']
+       Host localhost: exit code 0, output ['<username>']
+       Host localhost: exit code 0, output ['<username>']
 
 *New in 1.10.0*
 

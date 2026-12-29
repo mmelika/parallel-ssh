@@ -118,7 +118,7 @@ GSS authentication allows logins using Windows LDAP configured user accounts via
    output = client.run_command('id')
    client.join(output)
    for host_out in output:
-       for line in output.stdout:
+       for line in host_out.stdout:
            print(line)
 
 
@@ -584,7 +584,7 @@ Copying remote files in parallel requires that file names are de-duplicated othe
 
 .. code-block:: python
 
-   from pssh.pssh_client import ParallelSSHClient
+   from pssh.clients import ParallelSSHClient
    from gevent import joinall
    
    client = ParallelSSHClient(hosts)
@@ -821,29 +821,30 @@ Hosts filtering and overriding
 Iterators and filtering
 ========================
 
-Any type of iterator may be used as hosts list, including generator and list comprehension expressions.
+Each example selects only hosts whose names start with ``dc1.``.
+A list, a generator or a filter can supply the host names.
 
 :List comprehension:
 
    .. code-block:: python
 
       hosts = ['dc1.myhost1', 'dc2.myhost2']
-      client = ParallelSSHClient([h for h in hosts if h.find('dc1')])
+      client = ParallelSSHClient([h for h in hosts if h.startswith('dc1.')])
 
 :Generator:
 
    .. code-block:: python
 
       hosts = ['dc1.myhost1', 'dc2.myhost2']
-      client = ParallelSSHClient((h for h in hosts if h.find('dc1')))
+      client = ParallelSSHClient((h for h in hosts if h.startswith('dc1.')))
 
 :Filter:
 
    .. code-block:: python
 
       hosts = ['dc1.myhost1', 'dc2.myhost2']
-      client = ParallelSSHClient(filter(lambda h: h.find('dc1'), hosts))
-      client.run_command(<..>)
+      client = ParallelSSHClient(filter(lambda h: h.startswith('dc1.'), hosts))
+      print(client.hosts)  # ['dc1.myhost1']
 
 .. note ::
 
