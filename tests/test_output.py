@@ -20,6 +20,7 @@
 
 
 import unittest
+from unittest.mock import Mock
 
 from pssh.output import HostOutput, BufferData, HostOutputBuffers
 
@@ -53,6 +54,12 @@ class TestHostOutput(unittest.TestCase):
             'host', None, None, client=exc_client)
         exit_code = host_out.exit_code
         self.assertIsNone(exit_code)
+
+    def test_none_output_buffers(self):
+        host_out = HostOutput('host', None, None, client=Mock(), buffers=None)
+        for stream in ('stdout', 'stderr'):
+            with self.subTest(stream=stream):
+                self.assertIsNone(getattr(host_out, stream))
 
     def test_none_output_client(self):
         host_out = HostOutput(
