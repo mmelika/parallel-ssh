@@ -121,21 +121,15 @@ Forking and setting up the repository
 First you need to fork the ``parallel-ssh`` repository, a good introduction to this
 is in the GitHub Guide: `Fork a Repo`_.
 
-After you have cloned the repository you should checkout your copy
-to a directory on your machine:
+Replace ``YOUR-USERNAME`` with your GitHub username. Clone your fork so
+``origin`` points to your copy, then add the project as ``upstream``.
 
-::
+.. code-block:: shell
 
-    $ git clone https://github.com/ParallelSSH/parallel-ssh.git
-
-When the repository is cloned enter the directory to set up easy access
-to upstream changes:
-
-::
-
-    $ cd parallel-ssh
-    $ git remote add upstream https://github.com/ParallelSSH/parallel-ssh.git
-    $ git fetch upstream
+    git clone https://github.com/YOUR-USERNAME/parallel-ssh.git
+    cd parallel-ssh
+    git remote add upstream https://github.com/ParallelSSH/parallel-ssh.git
+    git fetch upstream
 
 To update from upstream master branch use ``git pull``:
 
@@ -212,24 +206,24 @@ Pytest configuration always generates coverage reports.
 
 ``coverage report -m`` will show the coverage report for any already run tests.
 
-Running the tests on all supported Python versions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Python versions tested in CI
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-All supported Python versions are tested by the project's CI via test targets. Pull requests will trigger CI tests
-automatically. For running tests on your own forked repository follow `CI documentation <https://circleci.com/docs/>`_.
+CircleCI runs tests on pull requests for the Python versions in the
+``python_test`` matrix in ``.circleci/config.yml``. For running tests on your
+own fork follow the `CircleCI documentation <https://circleci.com/docs/>`_.
 
 Building the documentation
 --------------------------
 
-After these dependencies are installed you should be able to
-build the docs by running:
+After installing ``requirements_dev.txt``, run this from the repository root.
 
 .. code-block:: shell
 
-   (cd docs; make clean; make html)
+   make -C doc html
 
-Make sure there are no errors or warnings in the build output.
-After building succeeds the documentation is available at ``_build/html``.
+Check the build output for errors and warnings, then open
+``doc/_build/html/index.html``.
 
 .. _contributing-verify:
 
@@ -251,15 +245,9 @@ To ensure the code is PEP-8 compliant:
 .. code-block:: shell
 
    flake8 pssh
+   flake8 tests ci/integration_tests
 
-To ensure documentation builds correctly, if any changes have been made to documentation:
-
-.. code-block:: shell
-
-   (cd doc; make html)
-
-Generated documentation will be found in ``doc/_build/html`` in the repository's
-root directory.
+If you changed the documentation, follow `Building the documentation`_.
 
 All required checks are run automatically by the CI and on all pull requests.
 
@@ -278,8 +266,7 @@ following conventions.
   ``flake8`` and ``pep8`` are utilities you can use to verify that your code
   is following the conventions. 
 
-  ``flake8`` is automatically run by the project's
-  Travis-CI based integration tests and is required for builds to pass.
+  CircleCI runs ``flake8`` as a separate step before running the tests.
 
   ``autoflake`` may be used in conjuction with IDEs to automatically adjust code to be compliant.
 
