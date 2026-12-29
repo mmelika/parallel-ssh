@@ -117,7 +117,7 @@ class BaseParallelSSHClient(object):
         return _hosts
 
     @property
-    def hosts(self) -> List[str]:
+    def hosts(self) -> Sequence[str]:
         return self._hosts
 
     @hosts.setter
@@ -338,7 +338,7 @@ class BaseParallelSSHClient(object):
         for _ in stderr:
             pass
 
-    def join(self, output: Optional[Sequence[HostOutput]] = None, consume_output: bool = False,
+    def join(self, output: Optional[List[HostOutput]] = None, consume_output: bool = False,
              timeout: Optional[float] = None) -> None:
         """Wait until all remote commands in output have finished.
         Does *not* block other commands from running in parallel.
