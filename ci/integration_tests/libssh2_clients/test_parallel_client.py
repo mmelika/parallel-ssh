@@ -1858,9 +1858,7 @@ class ParallelSSHClientTest(unittest.TestCase):
                 pass
         except Timeout:
             timed_out = True
-        finally:
-            dt = datetime.now() - now
-            return dt, timed_out
+        return datetime.now() - now, timed_out
 
     def test_read_timeout_mixed_output(self):
         cmd = 'sleep .1; echo start >&2; for i in 1 4 4; do sleep .$i; echo $i; done'
